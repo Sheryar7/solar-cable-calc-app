@@ -1,0 +1,21 @@
+<svg viewBox="0 0 512 512" width="512" height="512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="165" fill="url(#orangeGrad)"/>
+  
+  <text x="50%" y="53%" 
+        dominant-baseline="middle" 
+        text-anchor="middle" 
+        fill="#0F172A" 
+        font-size="185" 
+        font-weight="900" 
+        font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        letter-spacing="-5">
+    SVF
+  </text>
+  
+  <defs>
+    <linearGradient id="orangeGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF9F00"/>
+      <stop offset="100%" stop-color="#FF6200"/>
+    </linearGradient>
+  </defs>
+</svg>

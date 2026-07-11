@@ -19,39 +19,37 @@ export const StatusHeader: React.FC<StatusHeaderProps> = ({
   acSize,
   systemKwp,
 }) => {
-  const renderDot = (isOk: boolean, label: string, subValue: string) => (
-    <div className="flex flex-col items-center gap-1.5 flex-1">
-      <div className="flex items-center gap-2">
-        <div className={`w-2.5 h-2.5 rounded-full ${isOk ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-rose-500 shadow-[0_0_8px_#f43f5e]'}`} />
-        <span className="text-[11px] font-medium text-slate-400 tracking-wide">{label}</span>
+  const renderCard = (isOk: boolean, label: string, subValue: string) => (
+    <div className="flex flex-col gap-3 rounded-3xl border border-white/10 bg-slate-950/80 p-4 text-center shadow-[0_20px_70px_rgba(2,6,23,0.18)]">
+      <div className="flex items-center justify-center gap-2">
+        <span className={`inline-flex h-3.5 w-3.5 rounded-full ${isOk ? 'bg-emerald-400 shadow-[0_0_12px_#34d399]' : 'bg-rose-500 shadow-[0_0_12px_#f43f5e]'}`} />
+        <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-slate-400">{label}</span>
       </div>
-      <span className={`text-sm font-mono font-bold ${isOk ? 'text-slate-100' : 'text-rose-400'}`}>
+      <span className={`text-lg font-mono font-semibold ${isOk ? 'text-white' : 'text-rose-300'}`}>
         {subValue}
       </span>
     </div>
   );
 
   return (
-    <div className="w-full bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl p-5 shadow-xl shadow-slate-950/20">
-      <p className="text-[10px] font-bold text-slate-500 tracking-widest uppercase text-center mb-4">
-        Live Sizing & Compliance Status
-      </p>
-      <div className="flex flex-col sm:flex-row items-center justify-around gap-4 sm:gap-2 divider-y sm:divider-y-0 sm:divider-x divider-slate-800">
-        {renderDot(stringPassed, "DC String", stringSize ? `${stringSize} mm²` : "—")}
-        <div className="hidden sm:block w-px h-8 bg-slate-800" />
-        {renderDot(mainDcPassed, "DC Main Trunk", mainDcSize ? `${mainDcSize} mm²` : "—")}
-        <div className="hidden sm:block w-px h-8 bg-slate-800" />
-        <div className="flex flex-col items-center gap-1.5 flex-1">
-          <div className="flex items-center gap-2">
-            <div className="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
-            <span className="text-[11px] font-medium text-slate-400 tracking-wide">Array Output</span>
+    <div className="animate-fade-in panel-card rounded-[2rem] border-white/10 p-6 shadow-[0_28px_90px_rgba(2,6,23,0.28)]">
+      <div className="mb-5 flex items-center justify-center gap-3 text-center">
+        <span className="inline-flex h-2.5 w-2.5 rounded-full bg-amber-400 shadow-[0_0_14px_rgba(245,158,11,0.24)]" />
+        <p className="text-[10px] font-semibold uppercase tracking-[0.42em] text-slate-400">
+          Live Sizing & Compliance Status
+        </p>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-4">
+        {renderCard(stringPassed, 'DC String', stringSize ? `${stringSize} mm²` : '—')}
+        {renderCard(mainDcPassed, 'DC Main Trunk', mainDcSize ? `${mainDcSize} mm²` : '—')}
+        <div className="flex flex-col gap-3 rounded-3xl border border-white/10 bg-slate-950/80 p-4 text-center shadow-[0_20px_70px_rgba(2,6,23,0.18)]">
+          <div className="flex items-center justify-center gap-2">
+            <span className="inline-flex h-3.5 w-3.5 rounded-full bg-sky-400 shadow-[0_0_12px_#38bdf8]" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-slate-400">Array Output</span>
           </div>
-          <span className="text-sm font-mono font-bold text-sky-400">
-            {systemKwp.toFixed(2)} kWp
-          </span>
+          <span className="text-lg font-mono font-semibold text-sky-300">{systemKwp.toFixed(2)} kWp</span>
         </div>
-        <div className="hidden sm:block w-px h-8 bg-slate-800" />
-        {renderDot(acPassed, "AC Connection", acSize ? `${acSize} mm²` : "—")}
+        {renderCard(acPassed, 'AC Connection', acSize ? `${acSize} mm²` : '—')}
       </div>
     </div>
   );

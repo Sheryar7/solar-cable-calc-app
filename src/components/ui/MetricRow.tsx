@@ -14,14 +14,14 @@ export const MetricRow: React.FC<MetricRowProps> = ({
   highlight = false,
 }) => {
   return (
-    <div className="flex justify-between items-center py-2 border-b border-slate-800/60 last:border-0">
-      <span className="text-slate-400 text-xs font-medium">{label}</span>
+    <div className="flex items-center justify-between border-b border-white/10 py-2 last:border-0">
+      <span className="text-xs font-medium text-slate-400">{label}</span>
       <span
         className={`text-sm font-mono tracking-tight ${
           highlight
-            ? 'text-amber-400 font-bold'
+            ? 'font-bold text-amber-400'
             : isBold
-            ? 'text-slate-100 font-semibold'
+            ? 'font-semibold text-slate-100'
             : 'text-slate-300'
         }`}
       >

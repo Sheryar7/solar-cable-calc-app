@@ -28,12 +28,13 @@ export const AcOutTab: React.FC<AcOutTabProps> = ({
   const currentLoadLabel = ph === '3' ? 'Load Current (3-Phase/400V)' : 'Load Current (1-Phase/230V)';
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
-      <div className="lg:col-span-3 bg-slate-900/40 border border-slate-800 rounded-2xl p-5 space-y-4">
-        <h4 className="text-xs font-bold text-slate-300 tracking-wider uppercase mb-1">
-          AC Coupling Settings
-        </h4>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-5 items-start">
+      <div className="lg:col-span-3 panel-card rounded-[2rem] border-white/10 p-6 animate-fade-in">
+        <div className="space-y-2">
+          <h4 className="text-xs font-semibold uppercase tracking-[0.32em] text-slate-200">AC Coupling Settings</h4>
+          <p className="text-sm text-slate-400">Tune inverter output, power factor, and AC cabling distance for the final grid connection.</p>
+        </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <InputField label="Inverter Output Power" unit="kW" value={pkw} onChange={setPkw} step={0.5} />
           <InputField label="System Displacement Power Factor" value={pf} onChange={setPf} step={0.01} min={0.7} max={1.0} />
           <InputField label="One-Way AC Line Run Distance" unit="meters" value={lac} onChange={setLac} />
@@ -49,16 +50,16 @@ export const AcOutTab: React.FC<AcOutTabProps> = ({
         </div>
       </div>
 
-      <div className="lg:col-span-2 bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 shadow-md">
-        <h4 className="text-xs font-bold text-sky-400 tracking-wider uppercase mb-3">
-          AC Sizing Metrics
-        </h4>
-        <div className="space-y-1">
+      <div className="lg:col-span-2 panel-card rounded-[2rem] border-white/10 p-6 shadow-[0_28px_80px_rgba(2,6,23,0.28)] animate-fade-in">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <h4 className="text-xs font-semibold uppercase tracking-[0.3em] text-sky-300">AC Sizing Metrics</h4>
+          <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-slate-300">Voltage drop insight</span>
+        </div>
+        <div className="space-y-2">
           <MetricRow label={currentLoadLabel} value={`${(result.designCurrent / 1.25).toFixed(2)} A`} />
           <MetricRow label="Calculated AC Design Current (× 1.25 Continuous)" value={`${result.designCurrent.toFixed(2)} A`} isBold />
           <MetricRow label="Corrected AC Required Capacity (Iz)" value={`${result.requiredIz.toFixed(2)} A`} />
           <MetricRow label="Recommended AC Wire Gauge" value={result.cableSize ? `${result.cableSize} mm²` : "Exceeds 300mm² limits"} highlight />
-          
           {result.cableSize && (
             <>
               <MetricRow label="Raw Line Voltage Drop ΔV" value={`${result.voltageDrop?.toFixed(3) ?? '—'} V`} />

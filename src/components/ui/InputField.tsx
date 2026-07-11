@@ -20,9 +20,9 @@ export const InputField: React.FC<InputFieldProps> = ({
   max,
 }) => {
   return (
-    <label className="flex flex-col gap-1.5 w-full">
-      <span className="text-xs font-medium text-slate-400 tracking-wide">{label}</span>
-      <div className="flex items-center gap-2 bg-slate-800/60 border border-slate-700/80 rounded-xl px-3.5 py-2.5 focus-within:border-amber-500/80 focus-within:ring-2 focus-within:ring-amber-500/10 transition-all">
+    <label className="flex w-full flex-col gap-1.5">
+      <span className="text-xs font-medium tracking-wide text-slate-400">{label}</span>
+      <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-3.5 py-2.5 transition-all focus-within:border-amber-500/80 focus-within:ring-2 focus-within:ring-amber-500/15">
         <input
           type="number"
           value={Number.isNaN(value) ? '' : value}
@@ -30,9 +30,9 @@ export const InputField: React.FC<InputFieldProps> = ({
           min={min}
           max={max}
           onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
-          className="flex-1 bg-transparent text-white text-sm font-mono font-medium outline-none w-0 min-w-0"
+          className="min-w-0 w-0 flex-1 bg-transparent text-sm font-mono font-medium text-white outline-none"
         />
-        {unit && <span className="text-slate-500 text-xs font-semibold select-none shrink-0">{unit}</span>}
+        {unit && <span className="shrink-0 text-xs font-semibold text-slate-500">{unit}</span>}
       </div>
     </label>
   );

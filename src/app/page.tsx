@@ -24,15 +24,16 @@ export default function Home() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#0B1120] text-slate-100 font-sans selection:bg-amber-500/30 selection:text-amber-200">
+    <main className="min-h-screen relative overflow-x-hidden bg-transparent text-slate-100 font-sans selection:bg-amber-500/30 selection:text-amber-200">
       {/* Global Navigation Layout Header */}
       <Navbar />
 
       {/* Background Subtle Mesh Glow Effects */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-amber-500/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-sky-500/5 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-amber-500/8 rounded-full blur-[140px] opacity-80 pointer-events-none animate-soft-float" />
+      <div className="absolute top-1/3 right-1/5 w-[420px] h-[420px] bg-sky-500/8 rounded-full blur-[160px] opacity-75 pointer-events-none animate-soft-float" />
+      <div className="absolute inset-x-0 top-20 h-px bg-gradient-to-r from-amber-400/20 via-transparent to-sky-400/20" />
 
-      <div className="max-w-6xl mx-auto px-4 py-8 space-y-6 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 py-8 pb-28 space-y-6 relative z-10">
         
         {/* Global Structural Compliancy Header */}
         <StatusHeader
@@ -64,8 +65,8 @@ export default function Home() {
                 onClick={() => calc.setActiveTab(tab.id)}
                 className={`px-4 py-3 text-xs font-bold tracking-wide whitespace-nowrap transition-all border-b-2 rounded-t-xl -mb-px ${
                   isActive
-                    ? 'border-amber-500 text-amber-400 bg-amber-500/5'
-                    : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900/40'
+                    ? 'border-amber-500 text-amber-300 bg-amber-500/10 shadow-[0_0_0_1px_rgba(245,158,11,0.12)]'
+                    : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-white/5'
                 }`}
               >
                 {tab.label}

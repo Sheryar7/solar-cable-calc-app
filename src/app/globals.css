@@ -142,6 +142,34 @@ main .text-slate-300 {
   color: #cfd8eb;
 }
 
-main .text-slate-300 {
-  color: #cfd8eb;
+/* ==========================================================================
+   PRINT STYLES: Ensures exported PDFs and print views render cleanly
+   ========================================================================== */
+@media print {
+  /* Prevent browser from creating page 2 overflow */
+  html, body {
+    height: 100% !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Force elements to fit on a single A4 page */
+  main, #pdf-summary-content {
+    margin: 0 !important;
+    padding: 16px !important;
+    box-shadow: none !important;
+    border: none !important;
+    page-break-after: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Hide app header, navigation, buttons, and app footer from print */
+  header,
+  footer,
+  nav,
+  button,
+  .no-print {
+    display: none !important;
+  }
 }

@@ -1,9 +1,9 @@
 import './globals.css';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'VoltForge Solar Sizing Calculator',
-  description: 'Professional Solar Cable Sizing and Inverter Selector',
+export const metadata = {
+  title: "Sherry Solar Calc App | Solar System Engineering Calculator",
+  description: "Enterprise grade solar PV, cable drop, and protection design calculator.",
 };
 
 export default function RootLayout({
